@@ -375,7 +375,7 @@ const backOfficeData = [
         achievements: {
             projects: ["Ateez - BAD (Wedding Ver)", "Girlset - Chat", "J.Y.Park - Wet",
                 "Nomads - Why", "JO1 - Whatcha Doin", "Perses - Kitty Swag", "&Team - Good Boy", 
-                "Ateez - Drip"
+                "Ateez - Drip", "Nexz - Loco", "Tempest - Vroom Vroom"
             ]
         }
     }
