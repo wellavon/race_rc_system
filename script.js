@@ -66,6 +66,7 @@ function updateBackOfficeScores() {
 // ============================================================
 
 const missionData = [
+    { id: 39, name: "Миссия 39", link: "https://youtu.be/IGgDQF35068?si=_vJ382PEwGGpl770", image: "loco" },
     { id: 38, name: "Миссия 38", link: "https://youtu.be/RezPl8s1jJw?si=x467CiSpPQLVqOaz", image: "drip" },
     { id: 37, name: "Миссия 37", link: "https://youtu.be/M0UT0z5FWCY", image: "kitty_swag" },
     { id: 36, name: "Миссия 36", link: "https://youtu.be/-tsJYT3G8uI", image: "good_boy" },
@@ -159,13 +160,13 @@ const racersData = [
                 "Lngshot - Saucin'", "Ateez - Adrenaline", "Nexz - One Bite", "All(h)ours - Ready 2 Rumble", "One Or Eight - Tokyo Drift",
                 "Cortis - RedRed", "The Jet Boy Bangerz - Gear5 + B.A.D", "Le Sserafim - Boompala", "Xikers - OKay", "Ateez - BAD", "&Team - Rush",
                 "Ateez - BAD (Wedding Ver)", "Girlset - Chat", "J.Y.Park - Wet", "Cortis - Acai", "Tobii - Hotel Lobby", "Nomads - Why", "JO1 - Whatcha Doin",
-                      "&Team - Good Boy", "Ateez - Drip"],
+                      "&Team - Good Boy", "Ateez - Drip", "Nexz - Loco", "Tempest - Vroom Vroom"],
             festivals: ["Venom Fest (27.04.25)", "CoverLand (27.04.25)", "ANM Dance Festival (29.06.25)",
                 "DEEPFEST SUMMER 2025 (29.06.25)", "1Y (17.08.25) - Boys", "1Y (17.08.25) - Solo/Duo With Team", "lll кубок Москвы (30.08.25)",
                 "ANM Dance Festival (14.09.25)", "CoverLand (14.12.25)", "DEEPFEST WINTER 2025 (21.12.25)", "K-DOM Champ (11.01.26)",
                 "ANM Dance Festival (8.02.26)", "Coolapalooza (22.03.26)", "Venom Fest (19.04.26)", "1Y (3.05.26)", "ADF (16.05.26)", "DEEPFEST SUMMER 2026 (21.06.26)",
                 "ANM Dance Festival (28.06.26)", "K-POP COVER BATTLE (11.07.26)", "CHOOM BATTLE (18.07.26)", "VK ADF (18.07.26)", "1Y (30.08.26) - Solo/Duo with team",
-                "1Y (30.08.26) - Who's next", "Fandom Fest (11.10.26)", "Stage A (7.11.26)"],
+                "1Y (30.08.26) - Who's next", "Fandom Fest (11.10.26)", "Stage A (7.11.26)", "LAM (19.12.26)", "DEEPFEST WINTER 2026 (20.12.26)"],
             wins: [
                 { place: 1, festival: "Venom Fest (27.04.25)" },
                 { place: 1, festival: "1Y (17.08.25) - Boys" },
@@ -173,9 +174,11 @@ const racersData = [
                 { place: 1, festival: "K-POP COVER BATTLE (11.07.26)" },
                 { place: 1, festival: "CHOOM BATTLE (18.07.26)" },
                 { place: 1, festival: "Stage A (7.11.26)" },
+                { place: 1, festival: "DEEPFEST WINTER 2026 (20.12.26)" },
                 { place: 2, festival: "ANM Dance Festival (8.02.26)" },
                 { place: 2, festival: "DEEPFEST SUMMER 2026 (21.06.26)" },
                 { place: 2, festival: "VK ADF (18.07.26)" },
+                { place: 2, festival: "LAM (19.12.26)" },
                 { place: 3, festival: "ANM Dance Festival (14.09.25)" },
                 { place: 3, festival: "DEEPFEST WINTER 2025 (21.12.25)" },
                 { place: 3, festival: "Coolapalooza (22.03.26)" }
@@ -196,13 +199,14 @@ const racersData = [
                 "Lngshot - Saucin'", "Ateez - Adrenaline", "Nexz - One Bite", "All(h)ours - Ready 2 Rumble", "One Or Eight - Tokyo Drift",
                 "Katseye - Pinky Up", "Cortis - RedRed", "The Jet Boy Bangerz - Gear5 + B.A.D", "Le Sserafim - Boompala", "Xikers - OKay", "Meovv - Hit 'Em",
                 "Ateez - BAD", "&Team - Rush", "Ateez - BAD (Wedding Ver)", "Girlset - Chat", "J.Y.Park - Wet", "Cortis - Acai", "Tobii - Hotel Lobby", "Dicered - Lock Pao",
-                "Nomads - Why", "JO1 - Whatcha Doin", "Perses - Kitty Swag", "&Team - Good Boy", "Ateez - Drip"],
+                "Nomads - Why", "JO1 - Whatcha Doin", "Perses - Kitty Swag", "&Team - Good Boy", "Ateez - Drip", "Nexz - Loco", "Tempest - Vroom Vroom"],
             festivals: ["Venom Fest (27.04.25)", "CoverLand (27.04.25)", "ANM Dance Festival (29.06.25)",
                 "DEEPFEST SUMMER 2025 (29.06.25)", "1Y (17.08.25) - Boys", "1Y (17.08.25) - Solo/Duo With Team", "lll кубок Москвы (30.08.25)",
                 "ANM Dance Festival (14.09.25)", "CoverLand (14.12.25)", "DEEPFEST WINTER 2025 (21.12.25)", "K-DOM Champ (11.01.26)",
                 "ANM Dance Festival (8.02.26)", "Coolapalooza (22.03.26)", "Venom Fest (19.04.26)", "1Y (3.05.26)", "ADF (16.05.26)", "DEEPFEST SUMMER 2026 (21.06.26)",
                 "ANM Dance Festival (28.06.26)", "K-POP COVER BATTLE (11.07.26)", "CHOOM BATTLE (18.07.26)", "VK ADF (18.07.26)", "1Y (30.08.26) - Solo/Duo with team",
-                "1Y (30.08.26) - Who's next", "Fandom Fest (11.10.26)", "DYNAMOVE (17.10.26)", "CD FEST (18.10.26)", "Stage A (7.11.26)"],
+                "1Y (30.08.26) - Who's next", "Fandom Fest (11.10.26)", "DYNAMOVE (17.10.26)", "CD FEST (18.10.26)", "Stage A (7.11.26)", "LAM (19.12.26)", 
+                "DEEPFEST WINTER 2026 (20.12.26)"],
             wins: [
                 { place: 1, festival: "Venom Fest (27.04.25)" },
                 { place: 1, festival: "1Y (17.08.25) - Boys" },
@@ -211,9 +215,11 @@ const racersData = [
                 { place: 1, festival: "CHOOM BATTLE (18.07.26)" },
                 { place: 1, festival: "CD FEST (18.10.26)" },
                 { place: 1, festival: "Stage A (7.11.26)" },
+                { place: 1, festival: "DEEPFEST WINTER 2026 (20.12.26)" },
                 { place: 2, festival: "ANM Dance Festival (8.02.26)" },
                 { place: 2, festival: "DEEPFEST SUMMER 2026 (21.06.26)" },
                 { place: 2, festival: "VK ADF (18.07.26)" },
+                { place: 2, festival: "LAM (19.12.26)" },
                 { place: 3, festival: "ANM Dance Festival (14.09.25)" },
                 { place: 3, festival: "DEEPFEST WINTER 2025 (21.12.25)" },
                 { place: 3, festival: "Coolapalooza (22.03.26)" },
@@ -232,20 +238,23 @@ const racersData = [
             projects: ["Ateez - In Your Fantasy", "Ateez - Shaboom", "Xikers - Superpower", "Lngshot - Saucin'", "Nexz - One Bite",
                 "Ateez - Adrenaline", "One Or Eight - Tokyo Drift", "Katseye - Pinky Up", "Cortis - RedRed", "The Jet Boy Bangerz - Gear5 + B.A.D",
                 "Le Sserafim - Boompala", "Xikers - OKay", "Ateez - BAD", "&Team - Rush", "Ateez - BAD (Wedding Ver)", "Cortis - Acai", "JO1 - Whatcha Doin",
-                       "&Team - Good Boy", "Ateez - Drip"
+                       "&Team - Good Boy", "Ateez - Drip", "Nexz - Loco", "Tempest - Vroom Vroom"
             ],
             festivals: ["1Y (17.08.25) - Boys", "CoverLand (14.12.25)", "K-DOM Champ (11.01.26)", "ANM Dance Festival (8.02.26)",
                 "Venom Fest (19.04.26)", "1Y (3.05.26)", "ADF (16.05.26)", "DEEPFEST SUMMER 2026 (21.06.26)", "ANM Dance Festival (28.06.26)",
-                "K-POP COVER BATTLE (11.07.26)", "CHOOM BATTLE (18.07.26)", "VK ADF (18.07.26)", "Fandom Fest (11.10.26)", "Stage A (7.11.26)"],
+                "K-POP COVER BATTLE (11.07.26)", "CHOOM BATTLE (18.07.26)", "VK ADF (18.07.26)", "Fandom Fest (11.10.26)", "Stage A (7.11.26)",
+                "LAM (19.12.26)", "DEEPFEST WINTER 2026 (20.12.26)"],
             wins: [
                 { place: 1, festival: "1Y (17.08.25) - Boys" },
                 { place: 1, festival: "1Y (3.05.26)" },
                 { place: 1, festival: "K-POP COVER BATTLE (11.07.26)" },
                 { place: 1, festival: "CHOOM BATTLE (18.07.26)" },
                 { place: 1, festival: "Stage A (7.11.26)" },
+                { place: 1, festival: "DEEPFEST WINTER 2026 (20.12.26)" },
                 { place: 2, festival: "ANM Dance Festival (8.02.26)" },
                 { place: 2, festival: "DEEPFEST SUMMER 2026 (21.06.26)" },
-                { place: 2, festival: "VK ADF (18.07.26)" }
+                { place: 2, festival: "VK ADF (18.07.26)" },
+                { place: 2, festival: "LAM (19.12.26)" }
             ]
         }
     },
@@ -262,8 +271,8 @@ const racersData = [
                 "VK ADF (18.07.26)"],
             wins: [
                 { place: 1, festival: "1Y (3.05.26)" },
-                { place: 3, festival: "DEEPFEST WINTER 2025 (21.12.25)" },
-                { place: 2, festival: "VK ADF (18.07.26)" }
+                { place: 2, festival: "VK ADF (18.07.26)" },
+                { place: 3, festival: "DEEPFEST WINTER 2025 (21.12.25)" }
             ]
         }
     },
@@ -276,17 +285,20 @@ const racersData = [
         achievements: {
             projects: ["Stray Kids - Ceremony", "Stray Kids - Do It", "Nexz - One Bite", "All(h)ours - Ready 2 Rumble", "Katseye - Pinky Up",
                 "Cortis - RedRed", "The Jet Boy Bangerz - Gear5 + B.A.D", "Le Sserafim - Boompala", "Xikers - OKay", "Ateez - BAD", "&Team - Rush",
-                "Ateez - BAD (Wedding Ver)", "Girlset - Chat", "Cortis - Acai", "Tobii - Hotel Lobby", "JO1 - Whatcha Doin", "&Team - Good Boy", "Ateez - Drip"],
+                "Ateez - BAD (Wedding Ver)", "Girlset - Chat", "Cortis - Acai", "Tobii - Hotel Lobby", "JO1 - Whatcha Doin", "&Team - Good Boy", "Ateez - Drip",
+                      "Tempest - Vroom Vroom"],
             festivals: ["ANM Dance Festival (8.02.26)", "Coolapalooza (22.03.26)", "ADF (16.05.26)", "DEEPFEST SUMMER 2026 (21.06.26)", "ANM Dance Festival (28.06.26)",
                 "K-POP COVER BATTLE (11.07.26)", "CHOOM BATTLE (18.07.26)", "VK ADF (18.07.26)", "1Y (30.08.26) - Who's next", "Fandom Fest (11.10.26)", 
-                "Stage A (7.11.26)"],
+                "Stage A (7.11.26)", "LAM (19.12.26)", "DEEPFEST WINTER 2026 (20.12.26)"],
             wins: [
                 { place: 1, festival: "K-POP COVER BATTLE (11.07.26)" },
                 { place: 1, festival: "CHOOM BATTLE (18.07.26)" },
                 { place: 1, festival: "Stage A (7.11.26)" },
+                { place: 1, festival: "DEEPFEST WINTER 2026 (20.12.26)" },
                 { place: 2, festival: "ANM Dance Festival (8.02.26)" },
                 { place: 2, festival: "DEEPFEST SUMMER 2026 (21.06.26)" },
                 { place: 2, festival: "VK ADF (18.07.26)" },
+                { place: 2, festival: "LAM (19.12.26)" },
                 { place: 3, festival: "Coolapalooza (22.03.26)" }
             ]
         }
@@ -314,11 +326,15 @@ const racersData = [
         score: 0, 
         photo: "tesha",
         achievements: {
-            projects: ["Kid Phenomenon - Party Over There", "The Jet Boy Bangerz - Gear5 + B.A.D", "JO1 - Whatcha Doin", "&Team - Good Boy", "Ateez - Drip"],
-            festivals: ["DEEPFEST WINTER 2025 (21.12.25)", "ADF (16.05.26)", "VK ADF (18.07.26)", "Fandom Fest (11.10.26)", "Stage A (7.11.26)"],
+            projects: ["Kid Phenomenon - Party Over There", "The Jet Boy Bangerz - Gear5 + B.A.D", "JO1 - Whatcha Doin", "&Team - Good Boy", "Ateez - Drip",
+                      "Tempest - Vroom Vroom"],
+            festivals: ["DEEPFEST WINTER 2025 (21.12.25)", "ADF (16.05.26)", "VK ADF (18.07.26)", "Fandom Fest (11.10.26)", "Stage A (7.11.26)",
+                       "LAM (19.12.26)", "DEEPFEST WINTER 2026 (20.12.26)"],
             wins: [
                 { place: 1, festival: "Stage A (7.11.26)" },
+                { place: 1, festival: "DEEPFEST WINTER 2026 (20.12.26)" },
                 { place: 2, festival: "VK ADF (18.07.26)" },
+                { place: 2, festival: "LAM (19.12.26)" },
                 { place: 3, festival: "DEEPFEST WINTER 2025 (21.12.25)" }
             ]
         }
@@ -330,10 +346,13 @@ const racersData = [
         score: 0, 
         photo: "vishnya",
         achievements: {
-            projects: ["The Jet Boy Bangerz - Gear5 + B.A.D", "Ateez - BAD", "Ateez - BAD (Wedding Ver)", "JO1 - Whatcha Doin", "Ateez - Drip"],
-            festivals: ["ADF (16.05.26)", "VK ADF (18.07.26)", "Fandom Fest (11.10.26)"],
+            projects: ["The Jet Boy Bangerz - Gear5 + B.A.D", "Ateez - BAD", "Ateez - BAD (Wedding Ver)", "JO1 - Whatcha Doin", "Ateez - Drip", 
+                      "Tempest - Vroom Vroom"],
+            festivals: ["ADF (16.05.26)", "VK ADF (18.07.26)", "Fandom Fest (11.10.26)", "LAM (19.12.26)", "DEEPFEST WINTER 2026 (20.12.26)"],
             wins: [
-                { place: 2, festival: "VK ADF (18.07.26)" }
+                { place: 1, festival: "DEEPFEST WINTER 2026 (20.12.26)" },
+                { place: 2, festival: "VK ADF (18.07.26)" },
+                { place: 2, festival: "LAM (19.12.26)" }
             ]
         }
     }
